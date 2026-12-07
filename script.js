@@ -830,7 +830,6 @@ function openCloseup(name) {
   stopFlagDrag();
   state.closeup = name;
   render();
-  if (name === 'tv') say('Try using sign language, or switch perspectives.');
   const targets = {
     tv: $('tv-power'),
     cabinet: state.cabinet.unlocked
@@ -1039,6 +1038,7 @@ function toggleTvPower() {
   stopTvPlayback();
   state.tv.powered = replay || !state.tv.powered;
   if (state.tv.powered) {
+    if (!replay) say('Try using sign language, or switch perspectives.');
     playTvClue();
   }
   renderCloseup();
