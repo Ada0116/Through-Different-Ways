@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8b980">
+  <title>Through Different Ways</title>
+  <link rel="preload" as="image" href="assets/room-gramophone.webp">
+  <link rel="preload" as="image" href="assets/low-gramophone.webp">
+  <link rel="preload" as="image" href="assets/tv-scene.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="surround" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <main id="game" aria-label="Through Different Ways">
+    <section id="home" class="layer">
+      <h1>Through<br> Different Ways</h1>
+      <div id="cards" aria-label="Ways to explore"></div>
+      <p id="intro-help" class="intro-help" role="status">Switch perspectives to discover different clues.</p>
+      <button id="start" class="art" type="button">Start Game</button>
+    </section>
+    <section id="room" class="layer" aria-label="Living room" hidden>
+      <div id="scene" class="layer"></div>
+      <div id="scenery-lock" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+      <div id="room-balloons" class="layer" aria-hidden="true" hidden>
+        <img class="balloon-bunch left" src="assets/room-balloons-left.webp" alt="">
+        <img class="balloon-bunch right" src="assets/room-balloons-right.webp" alt="">
+      </div>
+      <div id="scenery" class="layer">
+        <div id="room-poppers" class="layer" aria-hidden="true" hidden>
+          <img src="assets/floor-popper-left.webp" alt="">
+          <img src="assets/floor-popper-right.webp" alt="">
+        </div>
+        <div id="table-cake" class="layer" hidden>
+          <span class="cake-contact-shadow" aria-hidden="true"></span>
+          <img class="cake-body" src="assets/table-cake.webp" alt="Strawberry birthday cake">
+          <img class="cake-topping" id="cake-candles" src="assets/cake-candles.webp" alt="Six candles" hidden>
+          <img class="cake-topping" id="cake-flames" src="assets/cake-flames.webp" alt="Lit candle flames" hidden>
+          <button id="light-candles" class="hotspot" aria-label="Light the candles" hidden></button>
+        </div>
+        <div id="cake-streamers" class="layer" aria-hidden="true"></div>
+        <button id="room-gramophone" class="hotspot" aria-label="Inspect gramophone" hidden></button>
+        <button id="room-side-drawer" class="hotspot" aria-label="Inspect side table drawer" hidden></button>
+        <div id="flags" class="layer" aria-label="Pennant flags"></div>
+        <div id="table-hats" class="layer" aria-hidden="true" hidden>
+          <img src="assets/hat-blue.webp" alt="">
+          <img src="assets/hat-striped.webp" alt="">
+        </div>
+        <button id="room-tv" class="hotspot" aria-label="Inspect television" hidden></button>
+        <button id="room-cabinet" class="hotspot" aria-label="Inspect television cabinet" hidden></button>
+        <button id="car" class="art prop" aria-label="Move the toy car" hidden></button>
+        <button id="ground-box" class="art prop" aria-label="Move the locked box" hidden></button>
+        <div id="sofa-skirt" class="layer" aria-hidden="true"></div>
+      </div>
+      <img id="cane-foreground" src="assets/cane-perspective.webp?v=4" width="1346" height="1120" alt="">
+      <div id="detail-shade" class="layer" hidden></div>
+      <section id="box" aria-label="Locked box close-up" hidden>
+        <div id="box-picture"></div>
+        <div id="box-lid" aria-hidden="true" hidden></div>
+        <button id="box-lock" class="hotspot" type="button" aria-label="Try the lockbox lid" hidden></button>
+        <div id="braille-clue" aria-label="Raised dots"></div>
+        <div id="clue-tip" role="tooltip" hidden></div>
+        <div id="wheels" aria-label="Three combination wheels"></div>
+        <button id="reward-balloons" class="art reward" aria-label="Collect balloons" hidden></button>
+        <button id="reward-bunting" class="art reward" aria-label="Collect pennant flags" hidden></button>
+      </section>
+      <section id="tv-detail" class="layer" aria-label="Television close-up" hidden>
+        <img id="tv-balloons" src="assets/room-balloons-right.webp" alt="" hidden>
+        <div id="tv-camera" class="layer">
+          <div id="tv-wall" aria-hidden="true"></div>
+          <div id="tv-assembly">
+            <div id="tv-unit" aria-hidden="true"></div>
+            <div id="tv-clues" hidden>
+              <img id="tv-hand" alt="ASL hand gesture" hidden>
+              <span id="tv-divider" aria-hidden="true">or</span>
+              <button id="tv-sound" type="button" aria-label="Replay television sound clue">
+                <svg viewBox="0 0 40 40"><path d="M4 15H12L23 7V33L12 25H4Z"/><path d="M29 14Q36 20 29 26 M34 8Q46 20 34 32" fill="none"/></svg>
+                <span id="tv-wave" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button id="tv-power" class="hotspot" aria-label="Turn television on" aria-pressed="false"></button>
+          </div>
+        </div>
+      </section>
+      <section id="cabinet-detail" class="layer" aria-label="Television cabinet close-up" hidden>
+        <img id="cabinet-open" src="assets/cabinet-doors-open.webp" alt="" hidden>
+        <button id="cabinet-lock" class="hotspot" type="button" aria-label="Try the television cabinet doors" hidden></button>
+        <div id="cabinet-wheels" aria-label="Cabinet combination wheels"></div>
+        <div id="cabinet-hats" hidden>
+          <button id="collect-blue-hat" class="art" aria-label="Collect birthday hats"></button>
+          <button id="collect-striped-hat" class="art" aria-label="Collect birthday hats"></button>
+        </div>
+      </section>
+      <section id="gramophone-detail" class="layer" aria-label="Gramophone close-up" hidden>
+        <img id="gramophone-playing" class="detail-art" src="assets/gramophone-playing.webp" alt="" hidden>
+        <div id="record-motion" aria-hidden="true" hidden><i></i></div>
+        <button id="tonearm" class="hotspot" aria-label="Play gramophone demonstration"></button>
+        <div id="gramophone-buttons" aria-label="Sound buttons"></div>
+        <button id="gramophone-lock" class="hotspot" type="button" aria-label="Inspect gramophone drawer" hidden></button>
+        <div id="gramophone-lamps" role="status" aria-label="Input progress"></div>
+        <img id="gramophone-open" class="detail-art" src="assets/gramophone-open.webp" alt="Open popper drawer" hidden>
+        <button id="collect-red-popper" class="art drawer-item" aria-label="Collect party poppers" hidden></button>
+        <button id="collect-blue-popper" class="art drawer-item" aria-label="Collect party poppers" hidden></button>
+      </section>
+      <section id="side-drawer-detail" class="layer" aria-label="Side table drawer close-up" hidden>
+        <button id="side-drawer-front" class="hotspot" aria-label="Open side table drawer" aria-expanded="false"></button>
+        <button id="collect-candle" class="art drawer-item" aria-label="Collect candle" hidden></button>
+        <button id="collect-lighter" class="art drawer-item" aria-label="Collect lighter" hidden></button>
+      </section>
+      <button id="close-closeup" class="hotspot" aria-label="Return to living room" hidden>‹</button>
+      <nav id="hud" aria-label="Exploration and inventory">
+        <button id="up" class="chevron" aria-label="Look up" hidden></button>
+        <button id="down" class="chevron down" aria-label="Look down" hidden></button>
+        <div id="modes" aria-label="Exploration modes"></div>
+        <button id="board-tool" class="art tool" type="button" aria-haspopup="dialog" aria-controls="board" aria-label="Party Setup"></button>
+        <span id="cake-alert" aria-hidden="true" hidden>
+          <svg viewBox="0 0 48 56"><path d="M17 4h14v27h12L24 52 5 31h12Z"/></svg>
+        </span>
+        <div id="inventory" aria-label="Inventory">
+          <div id="inventory-slots" role="group" aria-label="Inventory page 1 of 2"></div>
+          <button id="inventory-page" type="button" aria-controls="inventory-slots" aria-label="Show inventory page 2">→</button>
+        </div>
+        <button id="mode-tool" class="art tool" type="button">
+          <img id="tool-icon" alt="" hidden>
+          <span id="morse-cover" aria-hidden="true" hidden>Morse</span>
+        </button>
+        <p id="tool-tip" role="tooltip" hidden></p>
+      </nav>
+      <div id="tutorial-arrows" class="layer" aria-hidden="true">
+        <i hidden></i><i hidden></i>
+      </div>
+      <p id="tutorial-prompt" class="onboarding-bubble" role="status" hidden></p>
+      <button id="tutorial-touch" type="button" aria-label="Read the Braille example" hidden>
+        <span id="tutorial-cells" aria-hidden="true"></span>
+        <span id="tutorial-word" role="status" hidden></span>
+      </button>
+      <div id="modal" class="layer" hidden>
+        <div class="scrim" aria-hidden="true"></div>
+        <div id="board-layout" hidden>
+          <section id="board" role="dialog" aria-modal="true" aria-labelledby="board-title" hidden>
+            <h2 id="board-title" tabindex="-1"></h2>
+            <p id="invitation-text">Today is our friend’s birthday! Party supplies are hidden around the room. Follow the clues and use the setup map to get everything ready. When the cake arrives, we can celebrate!</p>
+            <p id="setup-goal">Find all five items to get the birthday party ready. <span id="setup-count" role="status"></span></p>
+            <div id="setup-balloons" aria-hidden="true" hidden>
+              <img class="setup-bunch left" src="assets/setup-balloons-left.webp" alt="">
+              <img class="setup-bunch right" src="assets/setup-balloons-right.webp" alt="">
+            </div>
+            <div id="setup-hats" aria-hidden="true" hidden>
+              <img src="assets/setup-hat-left.webp" alt="">
+              <img src="assets/setup-hat-right.webp" alt="">
+            </div>
+            <div id="setup-poppers" aria-hidden="true" hidden>
+              <img src="assets/setup-popper-left.webp" alt="">
+              <img src="assets/setup-popper-right.webp" alt="">
+            </div>
+            <div id="setup-cake" aria-hidden="true" hidden>
+              <img src="assets/table-cake.webp" alt="">
+            </div>
+            <button id="cake-arrival" class="cake-button" hidden>The cake is here!</button>
+            <section id="cake-pickup" aria-labelledby="cake-pickup-title" hidden>
+              <h2 id="cake-pickup-title">Enter the cake pickup code</h2>
+              <div id="cake-options">
+                <button class="cake-button" data-clue="read">Read</button>
+                <button class="cake-button" data-clue="touch">Touch</button>
+                <button class="cake-button" data-clue="listen">Listen</button>
+              </div>
+              <div id="cake-clue">
+                <strong id="cake-read" hidden></strong>
+                <div id="cake-touch" hidden>
+                  <div id="cake-cells" aria-label="Raised dots"></div>
+                  <p id="cake-cell-feedback" aria-hidden="true" hidden></p>
+                  <span id="cake-cell-status" class="sr-only" role="status"></span>
+                  <p id="cake-touch-hint" class="cake-mode-hint">Switch to Touch to explore the dots.</p>
+                </div>
+                <div id="cake-listen" hidden>
+                  <svg id="cake-wave" viewBox="0 0 46 40" aria-hidden="true">
+                    <path d="M4 15h8l11-8v26l-11-8H4z" fill="currentColor"/>
+                    <path d="M29 14q7 6 0 12m5-18q12 12 0 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                  <button id="cake-replay" class="cake-button" type="button">Play</button>
+                  <p id="cake-listen-hint" class="cake-mode-hint" role="status" hidden>No sound. Try another perspective.</p>
+                </div>
+              </div>
+              <form id="cake-form">
+                <div id="cake-code-group" role="group" aria-label="Three-digit pickup code">
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Digit 1 of 3" aria-describedby="cake-error">
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Digit 2 of 3" aria-describedby="cake-error">
+                  <input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Digit 3 of 3" aria-describedby="cake-error">
+                </div>
+                <button class="cake-button" type="submit">Confirm</button>
+                <p id="cake-error" role="status"></p>
+              </form>
+            </section>
+            <section id="cake-collected" aria-labelledby="cake-collected-title" hidden>
+              <h2 id="cake-collected-title">Cake collected</h2>
+              <p>Light the candles.</p>
+              <button id="cake-back" class="cake-button">Back to room</button>
+            </section>
+            <button id="view-setup" class="art" type="button">View Setup</button>
+            <button id="board-home" class="hotspot modal-close" aria-label="Close"></button>
+          </section>
+        </div>
+        <section id="tv-guide" role="dialog" aria-modal="true" aria-labelledby="tv-guide-title" hidden>
+          <h2 id="tv-guide-title"></h2>
+          <ol id="tv-guide-entries"></ol>
+          <button class="cake-button modal-close" id="guide-close" type="button">Close</button>
+        </section>
+        <section id="route" role="dialog" aria-modal="true" aria-label="Push the box with the toy car" hidden>
+          <svg viewBox="0 0 1067 357" aria-hidden="true">
+            <path id="track" d="M81 219 C224 216 252 165 388 195 S627 260 754 208 S908 152 978 179"/>
+          </svg>
+          <img id="route-car" src="assets/car.webp?v=6" alt="">
+          <img id="route-box" src="assets/ground-box.webp?v=6" alt="">
+          <div id="checkpoints"></div>
+        </section>
+      </div>
+      <section id="finale" class="layer" aria-labelledby="finale-title" hidden>
+        <header class="finale-heading">
+          <h2 id="finale-title" tabindex="-1">Congratulations!</h2>
+          <button id="finale-audio" class="finale-action" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+              <path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span id="finale-audio-label">Play Audio</span>
+          </button>
+          <p id="finale-audio-status" role="status" hidden></p>
+        </header>
+        <button id="finale-asl" class="finale-expression" type="button" aria-label="American Sign Language"
+          aria-expanded="false" aria-controls="finale-asl-tip" aria-describedby="finale-asl-tip">
+          <img src="assets/finale-signer.png" alt="">
+        </button>
+        <div id="finale-asl-tip" class="finale-tip" hidden>
+          <strong>Congratulations!</strong>
+          <small>American Sign Language (ASL)</small>
+        </div>
+        <button id="finale-braille" class="finale-expression" type="button" aria-label="Unified English Braille"
+          aria-expanded="false" aria-controls="finale-braille-tip" aria-describedby="finale-braille-tip">
+          <span id="finale-braille-cells" aria-hidden="true"></span>
+        </button>
+        <div id="finale-braille-tip" class="finale-tip" hidden>
+          <strong>Congratulations!</strong>
+          <small>Unified English Braille (UEB)</small>
+        </div>
+        <footer class="finale-wishes">
+          <p>Happy birthday to you!</p>
+          <p>Whenever your birthday is, we’re wishing you a happy one.</p>
+        </footer>
+        <button id="play-again" class="finale-action" type="button">Play Again</button>
+      </section>
+      <div id="puzzle-start" class="layer" role="status" hidden>
+        <p>Let’s start!</p>
+        <p>Try switching perspectives to start exploring.</p>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

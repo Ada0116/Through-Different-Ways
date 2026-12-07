@@ -1,0 +1,96 @@
+Through Different Ways — audio credits
+
+gramophone-cup.wav
+“Ceramic Cup Hit.wav” by johnnydekk (Freesound)
+Source: https://freesound.org/people/johnnydekk/sounds/615308/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Changes: excerpted the single tap, mixed to mono, faded and adjusted the peak level.
+
+gramophone-bell.wav
+“desk_bell_one_time_01.wav” by joedeshon (Freesound)
+Source: https://freesound.org/people/joedeshon/sounds/78506/
+License: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Changes: excerpted the single ring, mixed to mono, shortened the decay with a fade and adjusted the peak level.
+
+cake-code.wav
+“Four”, “Eight”, and “Two” spoken by Jackson in the Free Spoken Digit Dataset.
+Source: https://github.com/Jakobovski/free-spoken-digit-dataset/tree/master/recordings
+Original files: 4_jackson_0.wav, 8_jackson_0.wav, 2_jackson_0.wav.
+License for originals and edited recording: Creative Commons Attribution-ShareAlike 4.0 International — https://creativecommons.org/licenses/by-sa/4.0/
+Changes: trimmed and leveled each word, added short fades and assembled the words with pauses.
+
+party-pop.wav
+“partypopper.flac” by Streety (Freesound).
+Source: https://freesound.org/people/Streety/sounds/26349/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution not required. Edited from the Freesound MP3 preview: trimmed, mixed to mono, softened the high frequencies, leveled and faded the tail.
+
+Congratulations-Female.wav
+Source: user-provided “Congratulations-Female.ogg”.
+Converted from Ogg Vorbis to PCM WAV for browser compatibility.
+The supplied file did not identify licensing or attribution requirements.
+
+puzzle_solved.mp3
+Source: user-provided “puzzle_solved.mp3”. Used as supplied.
+The supplied file did not identify licensing or attribution requirements.
+
+213396__chewiesmissus__smalllatchclick.wav
+“SmallLatchClick.wav” by chewiesmissus (Freesound).
+Source: https://freesound.org/people/chewiesmissus/sounds/213396/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+815493__xkeril__mechanical-switch-latch-02.wav
+“Mechanical switch (latch) 02” by xkeril (Freesound).
+Source: https://freesound.org/people/xkeril/sounds/815493/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+822565__qubodup__picking-up-a-small-item.wav
+“Picking Up A Small Item” by qubodup (Freesound).
+Source: https://freesound.org/people/qubodup/sounds/822565/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+878606__qvantor__task-complete-pop.wav
+“Task Complete Pop” by Qvantor (Freesound).
+Source: https://freesound.org/people/Qvantor/sounds/878606/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+426765__cmilan__cabinet-open.wav
+“Cabinet Open.wav” by cMilan (Freesound).
+Source: https://freesound.org/people/cMilan/sounds/426765/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+878254__qvantor__ui-toast-notification.wav
+“UI Toast Notification” by Qvantor (Freesound).
+Source: https://freesound.org/people/Qvantor/sounds/878254/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+191173__cahen__roul02.wav
+“Roul02.aiff” by cahen (Freesound).
+Source: https://freesound.org/people/cahen/sounds/191173/
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Converted from AIFF to PCM WAV (44.1 kHz, 16-bit mono). Full recording, no trimming.
+
+cloth-first-flap.wav
+“Cloth flaps” by Maraboop (Freesound).
+Source: https://freesound.org/people/Maraboop/sounds/844390/
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Changes: kept the 0.040–0.445 s excerpt of the supplied MP3, added 3 ms and 14 ms edge fades,
+and exported to PCM WAV.
+
+sfxmint-ui-tick-17.mp3
+“Single Picker Wheel Detent Tick 17 (No Reverb)” by SFXMint.
+Source: https://sfxmint.com/sounds/ui-tick
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Used as supplied.
+
+relaxingtime-piano-music-no10-182822.mp3
+“Piano Music No.10” by RelaxingTime (Pixabay).
+Source: https://pixabay.com/music/meditationspiritual-piano-music-no10-182822/
+License: Pixabay Content License — https://pixabay.com/service/license-summary/
+The supplied MP3 is used in the game with runtime volume fades and looping.
