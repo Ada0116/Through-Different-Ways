@@ -124,14 +124,25 @@ for (const event of ['play', 'pause', 'ended', 'error']) {
   tutorialCupTaps.addEventListener(event, updateBackgroundMusic);
 }
 
-const backgroundMusic = new Audio('assets/audio/relaxingtime-piano-music-no10-182822.mp3');
-backgroundMusic.preload = 'none';
-backgroundMusic.loop = true;
-backgroundMusic.volume = 0;
 const musicLevel = 0.16;
 const duckedMusicLevel = 0.009;
+const backgroundMusic = new Audio('assets/audio/relaxingtime-piano-music-no10-182822.mp3');
+backgroundMusic.preload = 'auto';
+backgroundMusic.loop = true;
+backgroundMusic.volume = musicLevel;
 let musicFadeFrame;
 let musicTarget;
+
+function startBackgroundMusic() {
+  if (!backgroundMusic.paused) return;
+  backgroundMusic.play().then(updateBackgroundMusic).catch(() => {
+    // Keep the gesture handlers available if autoplay is blocked or playback is interrupted.
+  });
+}
+
+function startMusicAfterInteraction(event) {
+  if (event.isTrusted) startBackgroundMusic();
+}
 
 function updateBackgroundMusic() {
   if (backgroundMusic.paused) return;
@@ -142,9 +153,10 @@ function updateBackgroundMusic() {
   if (target === musicTarget) return;
   const from = backgroundMusic.volume;
   const started = performance.now();
-  const duration = target < from ? 125 : from === 0 ? 1600 : 550;
   musicTarget = target;
   cancelAnimationFrame(musicFadeFrame);
+  if (target === from) return;
+  const duration = target < from ? 125 : 550;
   const fade = (now) => {
     const progress = Math.min(1, Math.max(0, (now - started) / duration));
     const eased = progress * progress * (3 - 2 * progress);
@@ -1926,7 +1938,8 @@ $('light-candles').addEventListener('click', async () => {
 });
 
 const tutorialWelcome = {
-  welcome: 'Welcome! It’s someone’s birthday today. Let’s decorate!',
+  welcome: 'Welcome to Through Different Ways, a puzzle game where you try different perspectives!',
+  'welcome-birthday': 'It’s someone’s birthday today. Let’s decorate!',
   'welcome-perspectives': 'I’ll show you how to switch perspectives and find clues.'
 };
 const welcomeContinue = $('welcome-continue');
@@ -1944,7 +1957,8 @@ welcomeContinue.addEventListener('keyup', (event) => {
 });
 welcomeContinue.addEventListener('blur', () => { welcomeEnterPressed = false; });
 welcomeContinue.addEventListener('click', () => {
-  if (state.tutorial === 'welcome') teach('welcome-perspectives', $('welcome-continue'));
+  if (state.tutorial === 'welcome') teach('welcome-birthday', welcomeContinue);
+  else if (state.tutorial === 'welcome-birthday') teach('welcome-perspectives', welcomeContinue);
   else if (state.tutorial === 'welcome-perspectives') teach('progress', $('board-tool'));
 });
 
@@ -2110,7 +2124,6 @@ addEventListener('blur', () => {
 $('start').addEventListener('click', () => {
   if (state.started) return;
   state.started = true;
-  backgroundMusic.play().then(updateBackgroundMusic).catch(() => {});
   openPanel('board');
 });
 $('board-tool').addEventListener('click', () => state.panel === 'board' ? closePanel() : openPanel('board'));
@@ -2196,6 +2209,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 render();
+document.addEventListener('click', startMusicAfterInteraction, true);
+document.addEventListener('keydown', startMusicAfterInteraction, true);
+startBackgroundMusic();
 
 // Preload perspective changes and overlays while the title screen is open.
 for (const asset of ['box-base', 'box-lid', 'box-closed', 'route',
