@@ -108,6 +108,7 @@
         <button id="collect-candle" class="art drawer-item" aria-label="Collect candle" hidden></button>
         <button id="collect-lighter" class="art drawer-item" aria-label="Collect lighter" hidden></button>
       </section>
+      <button id="restart-game" class="cake-button" type="button" aria-haspopup="dialog" hidden>Restart</button>
       <button id="close-closeup" class="hotspot" aria-label="Return to living room" hidden>‹</button>
       <nav id="hud" aria-label="Exploration and inventory">
         <button id="up" class="chevron" aria-label="Look up" hidden></button>
@@ -130,7 +131,6 @@
       <div id="tutorial-arrows" class="layer" aria-hidden="true">
         <i hidden></i><i hidden></i>
       </div>
-      <p id="tutorial-prompt" class="onboarding-bubble" role="status" hidden></p>
       <button id="tutorial-touch" type="button" aria-label="Read the Braille example" hidden>
         <span id="tutorial-cells" aria-hidden="true"></span>
         <span id="tutorial-word" role="status" hidden></span>
@@ -140,7 +140,7 @@
         <div id="board-layout" hidden>
           <section id="board" role="dialog" aria-modal="true" aria-labelledby="board-title" hidden>
             <h2 id="board-title" tabindex="-1"></h2>
-            <p id="invitation-text">Today is our friend’s birthday! Party supplies are hidden around the room. Follow the clues and use the setup map to get everything ready. When the cake arrives, we can celebrate!</p>
+            <p id="invitation-text">It’s someone’s birthday today! Party supplies are hidden around the room. Follow the clues and use the setup map to get everything ready. When the cake arrives, we can celebrate!</p>
             <p id="setup-goal">Find all five items to get the birthday party ready. <span id="setup-count" role="status"></span></p>
             <div id="setup-balloons" aria-hidden="true" hidden>
               <img class="setup-bunch left" src="assets/setup-balloons-left.webp" alt="">
@@ -243,6 +243,9 @@
           <strong>Congratulations!</strong>
           <small>Unified English Braille (UEB)</small>
         </div>
+        <div id="finale-cat" aria-hidden="true">
+          <img src="assets/finale-cat.webp" alt="" draggable="false">
+        </div>
         <footer class="finale-wishes">
           <p>Happy birthday to you!</p>
           <p>Whenever your birthday is, we’re wishing you a happy one.</p>
@@ -251,9 +254,29 @@
       </section>
       <div id="puzzle-start" class="layer" role="status" hidden>
         <p>Let’s start!</p>
-        <p>Try switching perspectives to start exploring.</p>
+        <p>Try switching perspectives below to start exploring.</p>
       </div>
-      <p id="notice" role="status" aria-live="polite"></p>
+      <div id="companion" hidden>
+        <div id="cat-speech">
+          <p id="notice" role="status" aria-atomic="true"></p>
+          <p id="welcome-instruction" hidden>Click anywhere to continue.</p>
+        </div>
+        <button id="hint-cat" type="button" aria-label="Ask for a hint">
+          <img src="assets/hint-cat.webp" alt="" draggable="false">
+          <img class="cat-blink" src="assets/hint-cat-blink.webp" alt="" draggable="false">
+        </button>
+      </div>
+      <button id="welcome-continue" class="layer" type="button" aria-label="Continue" aria-describedby="notice" hidden></button>
+      <dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-warning">
+        <form method="dialog">
+          <h2 id="restart-title">Restart the game?</h2>
+          <p id="restart-warning">Your current progress will be lost.</p>
+          <div>
+            <button class="cake-button" type="submit" value="cancel" autofocus>Cancel</button>
+            <button class="cake-button" type="submit" value="restart">Restart</button>
+          </div>
+        </form>
+      </dialog>
     </section>
   </main>
 </body>

@@ -6,6 +6,10 @@ Source: https://freesound.org/people/johnnydekk/sounds/615308/
 License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
 Changes: excerpted the single tap, mixed to mono, faded and adjusted the peak level.
 
+tutorial-cup-taps.wav
+Derived from the credited gramophone-cup.wav (johnnydekk, CC0 1.0).
+Changes: softened the attack and high frequencies, lowered the level, and spaced two taps 360 ms apart.
+
 gramophone-bell.wav
 “desk_bell_one_time_01.wav” by joedeshon (Freesound)
 Source: https://freesound.org/people/joedeshon/sounds/78506/

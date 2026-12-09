@@ -61,6 +61,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 0 : ms));
 let previousFocus;
 let noticeTimer;
+let currentNotice = '';
 let drag;
 let clueIndex = null;
 let toolHint = '';
@@ -88,10 +89,15 @@ function picture(name, className = '') {
   return element;
 }
 function say(message) {
-  if ($('notice').textContent === message) return;
+  if (currentNotice === message) return;
   clearTimeout(noticeTimer);
-  $('notice').textContent = message;
-  noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3300);
+  currentNotice = message;
+  renderCompanion();
+  const words = message.split(/\s+/).length;
+  noticeTimer = setTimeout(() => {
+    currentNotice = '';
+    renderCompanion();
+  }, Math.max(4500, 1800 + words * 320));
 }
 const interactionSounds = {
   boxOpen: new Audio('assets/audio/213396__chewiesmissus__smalllatchclick.wav'),
@@ -112,6 +118,12 @@ interactionSounds.wheel.volume = 0.6;
 interactionSounds.pennant.preload = 'auto';
 interactionSounds.wheel.preload = 'auto';
 
+const tutorialCupTaps = new Audio('assets/audio/tutorial-cup-taps.wav');
+tutorialCupTaps.preload = 'auto';
+for (const event of ['play', 'pause', 'ended', 'error']) {
+  tutorialCupTaps.addEventListener(event, updateBackgroundMusic);
+}
+
 const backgroundMusic = new Audio('assets/audio/relaxingtime-piano-music-no10-182822.mp3');
 backgroundMusic.preload = 'none';
 backgroundMusic.loop = true;
@@ -125,7 +137,7 @@ function updateBackgroundMusic() {
   if (backgroundMusic.paused) return;
   const cluePlaying = tvPlayback?.audible || state.gramophone.demoAudible || gramophoneSounds.size > 0 ||
     [...gramophoneRecordings.values()].some((recording) => !recording.paused && !recording.ended) ||
-    (!pickupVoice.paused && !pickupVoice.ended);
+    (!pickupVoice.paused && !pickupVoice.ended) || (!tutorialCupTaps.paused && !tutorialCupTaps.ended);
   const target = cluePlaying ? duckedMusicLevel : musicLevel;
   if (target === musicTarget) return;
   const from = backgroundMusic.volume;
@@ -155,7 +167,7 @@ function tryLocked(element) {
   element.classList.add('lock-shaking');
   setTimeout(() => element.classList.remove('lock-shaking'), 260);
 }
-const silentClue = 'No sound. Try another perspective.';
+const silentGramophone = 'No sound. Try one of the four perspectives at the bottom.';
 
 function partyProgress() {
   return {
@@ -217,6 +229,7 @@ function resize() {
   game.style.setProperty('--scale', scale);
   const boardScale = Math.max(scale, Math.min((innerWidth - 24) / 906, (innerHeight - 24) / 740));
   game.style.setProperty('--compact-board-zoom', boardScale / scale);
+  game.style.setProperty('--cat-font', `${Math.max(27, 13 / scale)}px`);
   game.style.setProperty('--stage-label-size', `${Math.max(26, 12 / scale)}px`);
   game.style.setProperty('--board-reading-size', `${Math.max(24, 14 / boardScale)}px`);
   surround.style.setProperty('--gap-x', `${(innerWidth - 1672 * scale) / 2}px`);
@@ -657,6 +670,7 @@ function renderModal() {
     element.disabled = car.moving || index !== car.step;
     element.classList.toggle('done', index < car.step);
   });
+  renderCompanion();
 }
 function render() {
   $('home').hidden = state.started;
@@ -714,7 +728,7 @@ function closePanel({ changingView = false } = {}) {
   if (retainPickup) stopPickupVoice();
   state.panel = null;
   if (changingView) return;
-  if (!wasRoute && !closedGuide && state.tutorial === null) return teach('progress', $('board-tool'));
+  if (!wasRoute && !closedGuide && state.tutorial === null) return teach('welcome', $('welcome-continue'));
   if (state.tutorial === 'progress-open') return teach('visual-mode', modeButtons[0]);
   if (closedGuide === 'Visual' && state.tutorial === 'visual-guide') return teach('audio-mode', modeButtons[1]);
   if (closedGuide === 'Audio' && state.tutorial === 'audio-guide') return teach('touch-mode', modeButtons[2]);
@@ -758,7 +772,10 @@ function selectMode(mode) {
       state.gramophone.demoAudible = false;
       stopGramophoneSound();
     }
-    if (state.mode === 'Audio') muteTvPlayback();
+    if (state.mode === 'Audio') {
+      muteTvPlayback();
+      tutorialCupTaps.pause();
+    }
     if (mode === 'Audio' && state.tv.powered) state.tv.replay = true;
     showClue(null);
     state.mode = mode;
@@ -767,11 +784,11 @@ function selectMode(mode) {
     renderPickupMode();
     state.view = 'normal';
     state.flags.selected = null;
-    $('notice').textContent = '';
     render();
   }
   if (step) {
     teach(step.next, $(step.target));
+    if (step.next === 'audio-guide') tutorialCupTaps.play().catch(updateBackgroundMusic);
   }
 }
 function spatialCanClosePanel() {
@@ -1170,7 +1187,7 @@ function playGramophoneDemo() {
   if (state.closeup !== 'gramophone' || state.panel || state.gramophone.demo) return;
   stopGramophone();
   if (state.mode === 'Audio') resumeGameAudio();
-  else say(silentClue);
+  else say(silentGramophone);
   state.gramophone.demo = true;
   state.gramophone.demoAudible = state.mode === 'Audio';
   updateBackgroundMusic();
@@ -1190,7 +1207,7 @@ function playGramophoneDemo() {
 function enterGramophoneSound(name) {
   const player = state.gramophone;
   if (state.closeup !== 'gramophone' || state.panel || player.demo || player.wrong || player.unlocked) return;
-  if (state.mode !== 'Audio') return say(silentClue);
+  if (state.mode !== 'Audio') return say(silentGramophone);
   resumeGameAudio();
   gramophoneTimers.forEach(clearTimeout);
   gramophoneTimers.clear();
@@ -1814,7 +1831,12 @@ for (const control of finaleExpressions) {
 $('finale').addEventListener('pointerdown', (event) => {
   if (!event.target.closest('.finale-expression')) showFinaleTip(null);
 });
-$('play-again').addEventListener('click', () => {
+function restartGame() {
+  tutorialCupTaps.pause();
+  stopTvPlayback();
+  stopGramophone();
+  stopPickupVoice();
+  for (const sound of Object.values(interactionSounds)) sound.pause();
   finaleVoice.pause();
   stopVictorySound();
   popSound.pause();
@@ -1822,6 +1844,15 @@ $('play-again').addEventListener('click', () => {
   cancelAnimationFrame(musicFadeFrame);
   // Loading the normal entry point resets state, timers, audio, and scene elements together.
   location.reload();
+}
+$('play-again').addEventListener('click', restartGame);
+const restartDialog = $('restart-dialog');
+$('restart-game').addEventListener('click', () => {
+  restartDialog.returnValue = '';
+  restartDialog.showModal();
+});
+restartDialog.addEventListener('close', () => {
+  if (restartDialog.returnValue === 'restart') restartGame();
 });
 
 function showFinale() {
@@ -1894,6 +1925,61 @@ $('light-candles').addEventListener('click', async () => {
   }, 150);
 });
 
+const tutorialWelcome = {
+  welcome: 'Welcome! It’s someone’s birthday today. Let’s decorate!',
+  'welcome-perspectives': 'I’ll show you how to switch perspectives and find clues.'
+};
+const welcomeContinue = $('welcome-continue');
+let welcomeEnterPressed = false;
+welcomeContinue.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  if (!event.repeat) welcomeEnterPressed = true;
+});
+welcomeContinue.addEventListener('keyup', (event) => {
+  // Only release a press that started here, not one that closed Party Setup.
+  if (event.key !== 'Enter' || !welcomeEnterPressed) return;
+  welcomeEnterPressed = false;
+  welcomeContinue.click();
+});
+welcomeContinue.addEventListener('blur', () => { welcomeEnterPressed = false; });
+welcomeContinue.addEventListener('click', () => {
+  if (state.tutorial === 'welcome') teach('welcome-perspectives', $('welcome-continue'));
+  else if (state.tutorial === 'welcome-perspectives') teach('progress', $('board-tool'));
+});
+
+let blinkTimer;
+let modeHighlightTimer;
+$('hint-cat').addEventListener('click', () => {
+  const cat = $('hint-cat');
+  if (!reducedMotion.matches) {
+    clearTimeout(blinkTimer);
+    cat.classList.add('blinking');
+    blinkTimer = setTimeout(() => cat.classList.remove('blinking'), 180);
+  }
+  if (currentNotice) return;
+  say('Hey! Try switching to another perspective using the four buttons at the bottom.');
+  clearTimeout(modeHighlightTimer);
+  $('modes').classList.add('hint-highlight');
+  modeHighlightTimer = setTimeout(() => $('modes').classList.remove('hint-highlight'), 4800);
+});
+
+function renderCompanion() {
+  const visible = state.started && !state.finale && state.tutorial !== null;
+  const modal = state.panel && !(state.panel === 'guide' && state.closeup === 'tv');
+  const welcome = !state.panel && tutorialWelcome[state.tutorial];
+  const tutorial = !state.panel && currentTutorialStep();
+  const message = visible && (welcome || tutorial?.[0] || currentNotice) || '';
+  $('companion').hidden = !visible;
+  $('hint-cat').inert = Boolean(state.panel || tutorialActive());
+  welcomeContinue.hidden = !welcome;
+  $('welcome-instruction').hidden = !welcome;
+  $('restart-game').hidden = !visible;
+  $('restart-game').inert = Boolean(state.panel || welcome);
+  $('room').toggleAttribute('data-cat-board', Boolean(modal && state.panel === 'board' && visible));
+  if ($('notice').textContent !== message) $('notice').textContent = message;
+}
+
 const tutorialModes = {
   'visual-mode': { mode: 'Visual', next: 'visual-guide', target: 'mode-tool' },
   'audio-mode': { mode: 'Audio', next: 'audio-guide', target: 'mode-tool' },
@@ -1902,14 +1988,14 @@ const tutorialModes = {
 };
 const tutorialSteps = {
   progress: ['Reopen Party Setup to see your progress.', [$('board-tool')]],
-  'visual-mode': ['Select Visual.', [modeButtons[0]]],
-  'visual-guide': ['Open the ASL Guide.', [$('mode-tool')]],
-  'audio-mode': ['Select Audio.', [modeButtons[1]]],
+  'visual-mode': ['Select the Visual perspective.', [modeButtons[0]]],
+  'visual-guide': ['The ASL Guide can help you read the signs.', [$('mode-tool')]],
+  'audio-mode': ['Select the Audio perspective.', [modeButtons[1]]],
   'audio-guide': ['Listen for sound clues, or open the Morse Guide to decode Morse code.', [$('mode-tool')]],
-  'touch-mode': ['Select Touch.', [modeButtons[2]]],
+  'touch-mode': ['Select the Touch perspective.', [modeButtons[2]]],
   'touch-cell': ['Move the hand over the Braille.', [$('tutorial-touch')]],
-  'spatial-mode': ['Select Spatial.', [modeButtons[3]]],
-  'spatial-look': ['Try the up and down buttons to change your view.', [$('up'), $('down')]]
+  'spatial-mode': ['Select the Spatial perspective.', [modeButtons[3]]],
+  'spatial-look': ['Try both the upper and lower views.', [$('up'), $('down')]]
 };
 const tutorialViews = new Set();
 
@@ -1919,18 +2005,18 @@ function tutorialActive() {
 function currentTutorialStep() {
   if (state.tutorial === 'spatial-look') {
     if (tutorialViews.size === 2) {
-      return ["Return to the middle view when you're ready.", [$(state.view === 'high' ? 'down' : 'up')]];
+      return ["Return to the middle view.", [$(state.view === 'high' ? 'down' : 'up')]];
     }
-    if (tutorialViews.has('high')) return ['Keep going down to see the lower view.', [$('down')]];
-    if (tutorialViews.has('low')) return ['Keep going up to see the upper view.', [$('up')]];
+    if (tutorialViews.has('high')) return ['Keep going down.', [$('down')]];
+    if (tutorialViews.has('low')) return ['Keep going up.', [$('up')]];
   }
   return tutorialSteps[state.tutorial];
 }
 
 function positionTutorial() {
-  const prompt = $('tutorial-prompt');
-  if (prompt.hidden) return;
-  const [, targets] = currentTutorialStep();
+  const step = !state.panel && currentTutorialStep();
+  if (!step) return;
+  const [, targets] = step;
   const rect = (target) => {
     let left = 0;
     let top = 0;
@@ -1940,13 +2026,6 @@ function positionTutorial() {
     }
     return { x: left + target.offsetWidth / 2, top, bottom: top + target.offsetHeight };
   };
-  const anchor = rect(targets[0]);
-  const width = prompt.offsetWidth;
-  const below = anchor.top < 130;
-  let y = below ? anchor.bottom + 44 : anchor.top - 44 - prompt.offsetHeight;
-  if (innerWidth <= 640 && targets[0] === $('board-tool')) y = Math.min(y, 708 - prompt.offsetHeight);
-  prompt.style.left = `${Math.max(20, Math.min(1652 - width, anchor.x - width / 2))}px`;
-  prompt.style.top = `${y}px`;
   [...$('tutorial-arrows').children].forEach((arrow, index) => {
     const target = targets[index];
     arrow.hidden = !target || target.hidden;
@@ -1954,17 +2033,15 @@ function positionTutorial() {
     const point = rect(target);
     const upward = point.top < 130;
     arrow.style.left = `${point.x}px`;
-    arrow.style.top = `${upward ? point.bottom + 28 : point.top - 28}px`;
+    arrow.style.top = `${upward ? point.bottom + 42 : point.top - 42}px`;
     arrow.classList.toggle('upward', upward);
   });
 }
 
 function renderTutorial() {
   const step = !state.panel && currentTutorialStep();
-  const prompt = $('tutorial-prompt');
-  prompt.hidden = !step;
   $('tutorial-arrows').hidden = !step;
-  if (step && prompt.textContent !== step[0]) prompt.textContent = step[0];
+  $('board-tool').inert = Boolean(state.panel || (tutorialActive() && state.tutorial !== 'progress'));
   $('tutorial-touch').hidden = !step || state.tutorial !== 'touch-cell';
   const targets = step ? step[1] : [];
   for (const control of tutorialTargets) control.classList.toggle('tutorial-target', targets.includes(control));
@@ -2074,7 +2151,7 @@ document.querySelectorAll('.modal-close, .scrim').forEach((element) => {
   element.addEventListener('click', closePanel);
 });
 document.addEventListener('keydown', (event) => {
-  if (!state.started || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!state.started || restartDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
   if (state.finale) {
     if (event.key === 'Escape') showFinaleTip(null);
     return;
